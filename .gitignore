@@ -1,0 +1,10 @@
+# Maven build output
+**/target/
+**/build/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Local modernization workflow state
+.github/modernize/
