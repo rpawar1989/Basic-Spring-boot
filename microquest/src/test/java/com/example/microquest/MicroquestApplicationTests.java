@@ -23,7 +23,25 @@ class MicroquestApplicationTests {
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$[0].id").value("q-001"))
 				.andExpect(jsonPath("$[0].title").value("Take the scenic route"))
+				.andExpect(jsonPath("$.length()").value(3))
 				.andExpect(jsonPath("$").isArray());
+	}
+
+	@Test
+	void filtersQuestsByCategoryIgnoringCase() throws Exception {
+		mockMvc.perform(get("/api/v1/quests").param("category", "OUTSIDE"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.length()").value(2))
+				.andExpect(jsonPath("$[0].category").value("outside"))
+				.andExpect(jsonPath("$[1].category").value("outside"));
+	}
+
+	@Test
+	void returnsAnEmptyListForAnUnknownCategory() throws Exception {
+		mockMvc.perform(get("/api/v1/quests").param("category", "unknown"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$").isArray())
+				.andExpect(jsonPath("$.length()").value(0));
 	}
 
 	@Test

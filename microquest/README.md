@@ -35,6 +35,12 @@ List the starter quests:
 Invoke-RestMethod http://localhost:8080/api/v1/quests
 ```
 
+Filter quests by category (category matching is case-insensitive):
+
+```powershell
+Invoke-RestMethod "http://localhost:8080/api/v1/quests?category=outside"
+```
+
 Check whether the service is running:
 
 ```powershell

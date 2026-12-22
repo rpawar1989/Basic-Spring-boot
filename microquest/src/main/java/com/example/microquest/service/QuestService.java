@@ -1,6 +1,7 @@
 package com.example.microquest.service;
 
 import java.util.List;
+import java.util.Locale;
 
 import org.springframework.stereotype.Service;
 
@@ -17,7 +18,14 @@ public class QuestService {
 			new Quest("q-003", "Try a local favorite",
 					"Visit a nearby cafe or shop you have not tried yet.", 30, "food"));
 
-	public List<Quest> findAll() {
-		return quests;
+	public List<Quest> findAll(String category) {
+		if (category == null || category.isBlank()) {
+			return quests;
+		}
+
+		String normalizedCategory = category.trim().toLowerCase(Locale.ROOT);
+		return quests.stream()
+				.filter(quest -> quest.category().toLowerCase(Locale.ROOT).equals(normalizedCategory))
+				.toList();
 	}
 }
